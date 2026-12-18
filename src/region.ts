@@ -40,10 +40,10 @@ ChartInternal.prototype.updateRegion = function(duration) {
 }
 ChartInternal.prototype.redrawRegion = function(withTransition, transition) {
   var $$ = this,
-    regions = $$.mainRegion,
+    regions = $$.mainRegion.select('rect'),
     regionLabels = $$.mainRegion.selectAll('text')
   return [
-    (withTransition ? regions.transition(transition) : regions)
+    (withTransition ? regions.transition(transition) : regions.interrupt())
       .attr('x', $$.regionX.bind($$))
       .attr('y', $$.regionY.bind($$))
       .attr('width', $$.regionWidth.bind($$))
