@@ -1613,7 +1613,8 @@
           = partial :reference_item_link, locals: { id: 'axis.x.tick.fit' }
         %p Fit x axis ticks.
         %br
-        %p If <code>true</code> set, the ticks will be positioned nicely. If <code>false</code> set, the ticks will be positioned according to x value of the data points.
+        %p When <code>true</code>, ticks are placed at the unique x values of the data points. When <code>false</code>, the axis generates ticks from its scale, so they may fall between data points.
+        %p Setting <code>axis.x.tick.values</code> or <code>axis.x.tick.count</code> takes precedence over <code>fit</code>.
         %h5 Default:
         <code>true</code>
         %h5 Format:
